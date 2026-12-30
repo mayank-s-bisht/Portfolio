@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayank S Bisht</title>
+<meta name="description" content="BBA graduate working at an AI startup and learning to build AI products. Looking for product operations and AI operations roles.">
+<meta name="theme-color" content="#14211f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314211f'/%3E%3Cpath d='M6 25V8l10 11L26 8v17' fill='none' stroke='%238fd0b0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* ---------- Colours: change them here and the whole site follows ---------- */
+:root {
+  color-scheme: dark;
+  --bg: #14211f;       /* deep pine */
+  --line: #3f5a55;     /* thin dividers */
+  --bar: #54807a;      /* past roles on the timeline */
+  --text: #eaf0e8;     /* off-white */
+  --soft: #b7c8c0;     /* quieter text */
+  --accent: #8fd0b0;   /* soft mint */
+  --light: #f5e08e;    /* warm window light */
+  --sky: #28474a;     /* night sky */
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 24px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 18px/1.6 "Familjen Grotesk", "Segoe UI", sans-serif;
+}
+.page { max-width: 1352px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 56px); }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+a, button { transition: color .15s; }
+a:hover, button:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+h1, h2, h3, p, ul { margin: 0; }
+h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; }
+h3 { font-size: 22px; font-weight: 600; line-height: 1.3; }
+
+/* ---------- Opening: night sky, with the drawing sitting behind the text ---------- */
+.opening {
+  position: relative;
+  min-height: max(620px, min(100vh, 52vw));
+  overflow: hidden;
+  background: linear-gradient(var(--bg) 12%, #1a302f 42%, var(--sky) 66%, #55837d 90%);
+}
+.scene { position: absolute; top: 0; left: 0; width: 100%; height: calc(100% + 1px); }
+.opening .page { position: relative; z-index: 1; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; padding-top: 24px; }
+header a { text-decoration: none; padding: 8px 0; }
+header strong { font-weight: 600; }
+nav { display: flex; gap: 24px; }
+.hero { max-width: 580px; padding-top: clamp(24px, calc(26vh - 132px), 136px); }
+h1 { font-size: clamp(40px, 4.4vw, 68px); font-weight: 500; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.hero p { max-width: 29em; margin-top: 24px; font-size: clamp(18px, 1.45vw, 20px); }
+.hero p + p { margin-top: 14px; color: var(--soft); }
+.caption { position: absolute; left: 0; right: 0; bottom: 20px; }
+.caption p { text-align: right; color: var(--soft); font-size: 16px; }
+
+/* The hanging block sways very slightly */
+.load { transform-origin: 1190px 268px; animation: sway 7s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+/* ---------- Sections ---------- */
+section { padding: clamp(48px, 5vw, 72px) 0; }
+/* The ground under the building: soft layers that get lighter all the way down */
+.below { position: relative; margin-top: -2px; overflow: hidden; background: var(--bg); }
+.layers { position: absolute; inset: 0; width: 100%; height: 100%; }
+.below > .page { position: relative; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 48px; padding: 28px 0; }
+.row + .row { border-top: 1px solid var(--line); }
+.row:last-child { padding-bottom: 0; }
+.row .when { color: var(--soft); }
+.row ul { padding-left: 1.1em; }
+.row li + li { margin-top: 10px; }
+.row li::marker { color: var(--accent); }
+.row div > p, .row ul { max-width: 40em; }
+section h2 + .row { margin-top: 12px; }
+.next { color: var(--soft); padding-top: 24px; border-top: 1px solid var(--line); }
+
+/* The part you jump to turns mint for a moment, so your eye lands on it */
+.row:target h3 { animation: found 2s ease-out; }
+@keyframes found { 0%, 45% { color: var(--accent); } }
+
+/* ---------- Timeline, drawn to scale: September 2023 to December 2026 ---------- */
+.timeline { position: relative; margin: 40px 0 20px; padding-bottom: 32px; }
+.timeline::after { content: ""; position: absolute; left: 0; right: 0; bottom: 30px; border-top: 1px solid var(--line); }
+.tick { position: absolute; height: 30px; bottom: 0; border-left: 1px solid var(--line); }
+.tick span { position: absolute; bottom: 0; left: 8px; color: var(--soft); font-size: 15px; line-height: 1.4; }
+.job { position: relative; display: block; height: 96px; line-height: 1.4; text-decoration: none; }
+.job b, .job small { position: absolute; white-space: nowrap; }
+.job b { top: 0; font-weight: 600; }
+.job small { top: 50px; color: var(--soft); font-size: 15px; }
+.job i { position: absolute; top: 31px; height: 14px; background: var(--bar); transition: background-color .15s; }
+.job.now i, .job:hover i { background: var(--accent); }
+.job.now b, .job.now small { right: 0; }
+
+/* ---------- Contact ---------- */
+.ways { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 28px 40px; margin-top: 32px; }
+.way { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.way svg { width: 24px; height: 24px; fill: var(--accent); }
+.way span { color: var(--soft); font-size: 16px; line-height: 24px; }
+.way a { grid-column: 1 / -1; justify-self: start; overflow-wrap: anywhere; }
+button { margin: -10px 0; padding: 10px 8px; line-height: 24px; border: 0; background: none; color: var(--text); font: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; cursor: pointer; }
+footer { padding: 0 0 40px; color: var(--soft); font-size: 16px; }
+
+@media (max-width: 1120px) {
+  .opening { min-height: 0; background: linear-gradient(var(--bg) 40%, var(--sky) 74%, #55837d 94%); }
+  .scene { position: relative; display: block; height: clamp(340px, 56vw, 500px); margin-top: 8px; }
+  .hero { max-width: 640px; padding-top: 48px; }
+  .ways { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  body { font-size: 17px; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+  .hero p { font-size: 18px; }
+  .caption { bottom: 10px; }
+  .caption p { font-size: 15px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="opening" id="top">
+  <div class="page">
+    <header>
+      <a href="#top"><strong>Mayank S Bisht</strong></a>
+      <nav aria-label="Sections">
+        <a href="#builds">Builds</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <div class="hero">
+      <h1>Hi, I'm Mayank. I'm learning to build AI products.</h1>
+      <p>I'm a BBA graduate, and I've spent the past eight months working with <a href="#halofy">the founders of an AI startup</a> on launch prep and outreach.</p>
+      <p>I'm looking for a product operations or AI operations role at a startup. Based in Delhi, ready to move to Bengaluru or Hyderabad.</p>
+    </div>
+  </div>
+
+  <!-- The drawing. The script at the bottom adds one finished floor for every build on the page. -->
+  <svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A building under construction in front of a large moon, with a crane lowering the next piece">
+    <defs>
+      <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6f1d3"/><stop offset="1" stop-color="#d3dcb8"/></linearGradient>
+      <pattern id="lattice" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0L24 24M24 0L0 24" stroke="#6fa399" stroke-width="3"/></pattern>
+    </defs>
+    <circle cx="1165" cy="600" r="235" fill="url(#moon)"/>
+    <!-- far city -->
+    <path fill="#3f6a66" d="M0 800V768h70v-14h60v18h80v-26h50v16h90v10h70v-28h100v22h100v-14h70v20h90v-46h60v26h80v-12h80v-52h56v-30h40v105h130v-60h80v-55h50v90h90v-35h70v60h54V800z"/>
+    <!-- near city -->
+    <path fill="#1d3331" d="M0 800v-14h110v-12h70v12h150v-18h84v18h170v-12h96v12h120v-34h60v18h560v-66h74v36h106V800z"/>
+    <!-- crane -->
+    <g fill="url(#lattice)" stroke="#6fa399" stroke-width="4">
+      <path d="M1432 800V254h24v546z"/>
+      <path d="M1080 254h500v-20H1080z"/>
+    </g>
+    <path d="M1444 190L1100 234M1444 190L1570 234M1444 190v44" stroke="#6fa399" stroke-width="4" fill="none"/>
+    <path d="M1530 254h44v44h-44zM1424 254h40v36h-40zM1178 254h24v14h-24zM1408 786h72v14h-72z" fill="#6fa399"/>
+    <g class="load">
+      <path d="M1190 268v44M1190 312l-58 30M1190 312l58 30" stroke="#6fa399" stroke-width="3" fill="none"/>
+      <path d="M1122 342h136v50h-136z" fill="#8fd0b0"/>
+      <path d="M1258 342v50h-26v-50z" fill="#68a98b"/>
+      <path d="M1138 356h22v22h-22zM1172 356h22v22h-22zM1206 356h16v22h-16z" fill="#24433f"/>
+    </g>
+    <!-- the building: frame here, finished floors added by the script -->
+    <g id="tower"><path d="M1052 440v360M1137 440v360M1222 440v360M1308 440v360M1040 440h280M1040 512h280M1040 584h280M1040 656h280M1040 728h280" stroke="#14211f" stroke-width="9"/></g>
+    <!-- ground, and someone looking up at it -->
+    <path d="M0 800h1600v100H0z" fill="#14211f"/>
+    <g fill="#14211f" stroke="#14211f" stroke-linecap="round">
+      <circle cx="966" cy="741" r="8.5"/>
+      <path d="M958 754h15l2 24h-17z" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M961 778l-3 22M971 778l3 22M973 757l9 10-4 9" stroke-width="6" fill="none"/>
+    </g>
+  </svg>
+
+  <div class="caption"><div class="page"><p>I add a floor for every build I finish. <span id="count">One so far.</span></p></div></div>
+</div>
+
+<div class="below">
+<svg class="layers" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#172725" d="M0 95C180 60 330 125 540 98S860 55 1000 90V1000H0z"/>
+  <path fill="#1a2e2b" d="M0 290C210 335 380 250 600 285S880 330 1000 275V1000H0z"/>
+  <path fill="#1e3633" d="M0 520C160 480 400 555 590 520S850 475 1000 530V1000H0z"/>
+  <path fill="#233f3b" d="M0 735C230 775 390 700 620 730S870 780 1000 725V1000H0z"/>
+  <path fill="#294a45" d="M0 905C190 870 360 935 570 905S840 870 1000 915V1000H0z"/>
+</svg>
+<main class="page">
+  <section id="builds">
+    <h2>Builds</h2>
+    <!-- To add a build: copy this whole "row" block and paste it above this one -->
+    <article class="row">
+      <div>
+        <h3>This website</h3>
+        <p class="when">December 2026</p>
+      </div>
+      <div>
+        <p>My first build. I chose what goes on it, who it's for and how it should feel, and used Claude Code to write the code.</p>
+      </div>
+    </article>
+    <p class="next">It's a short list for now. Each new build goes here when it's finished.</p>
+  </section>
+
+  <section id="background">
+    <h2>Background</h2>
+
+    <div class="timeline">
+      <div class="tick" style="left:10%"><span>2024</span></div>
+      <div class="tick" style="left:40%"><span>2025</span></div>
+      <div class="tick" style="left:70%"><span>2026</span></div>
+      <a class="job" href="#bba"><b>BBA, JIMS Delhi</b><i style="left:0;width:85%"></i><small>Sep 2023 to Jun 2026</small></a>
+      <a class="job" href="#genpact"><b style="left:52.5%">Genpact</b><i style="left:52.5%;width:5%"></i><small style="left:52.5%">Jun to Jul 2025</small></a>
+      <a class="job now" href="#halofy"><b>Halofy</b><i style="left:80%;width:20%"></i><small>May 2026 to now</small></a>
+    </div>
+
+    <article class="row" id="halofy">
+      <div>
+        <h3>Halofy</h3>
+        <p>Founder's Office Intern, remote</p>
+        <p class="when">May 2026 to now</p>
+      </div>
+      <ul>
+        <li>Handled outreach for two college webinars in October 2026, attended by about 220 students. It started with a list I built of about 200 Google Gemini student ambassadors.</li>
+        <li>Mapped more than 40 AI and developer communities and launch platforms ahead of the product launch.</li>
+        <li>Prepared and submitted accelerator applications.</li>
+      </ul>
+    </article>
+
+    <article class="row" id="genpact">
+      <div>
+        <h3>Genpact</h3>
+        <p>Data Analytics Intern, Gurugram</p>
+        <p class="when">June to July 2025</p>
+      </div>
+      <div><p>Worked with the Enterprise Data Office team on internal reporting, and built Power BI dashboards for it.</p></div>
+    </article>
+
+    <article class="row" id="bba">
+      <div>
+        <h3>JIMS, Delhi</h3>
+        <p>Bachelor of Business Administration</p>
+        <p class="when">September 2023 to June 2026</p>
+      </div>
+      <div><p>Graduated with a CGPA of 9.5 out of 10.</p></div>
+    </article>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="ways">
+      <div class="way">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 3.2C0 2.5.5 2 1.200 2h13.600c.7 0 1.200.5 1.200 1.200v.6L8 8.800 0 3.800zM0 5.500l8 5 8-5v7.300c0 .7-.5 1.200-1.200 1.200H1.200C.5 14 0 13.500 0 12.800z"/></svg>
+        <span>Email <button id="copy" type="button" aria-live="polite">Copy</button></span>
+        <a id="email" href="mailto:mayanksinghbisht200@gmail.com">mayanksinghbisht200@gmail.com</a>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.200-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.250c0-2.220-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v-1.022h-2.400c.03.678 0 7.225 0 7.225h2.400z"/></svg>
+        <span>LinkedIn</span>
+        <a href="https://www.linkedin.com/in/mayanksbisht">mayanksbisht</a>
+      </div>
+      <div class="way">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.490-2.010.37-2.530-.49-2.690-.94-.09-.23-.48-.94-.82-1.130-.28-.15-.68-.52-.01-.53.63-.01 1.080.58 1.230.82.72 1.210 1.870.87 2.330.66.07-.52.28-.87.51-1.070-1.780-.2-3.640-.89-3.640-3.950 0-.87.31-1.590.82-2.150-.08-.2-.36-1.020.08-2.120 0 0 .67-.21 2.200.82.64-.18 1.320-.27 2-.27.68 0 1.360.09 2 .27 1.530-1.040 2.200-.82 2.200-.82.44 1.100.16 1.920.08 2.120.51.56.82 1.270.82 2.150 0 3.070-1.870 3.750-3.650 3.950.29.25.54.73.54 1.480 0 1.070-.01 1.930-.01 2.200 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.420-3.580-8-8-8z"/></svg>
+        <span>GitHub</span>
+        <a href="https://github.com/mayank-s-bisht">mayank-s-bisht</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="page">Mayank S Bisht, 2026</footer>
+</div>
+
+<script>
+// Draws one finished floor for every build listed on the page (the frame holds five)
+const builds = document.querySelectorAll('#builds .row').length;
+let floors = '';
+for (let n = 0; n < Math.min(builds, 5); n++) {
+  const y = 728 - n * 72;
+  floors += `<path d="M1046 ${y}h268v72h-268z" fill="#8fd0b0"/><path d="M1262 ${y}h52v72h-52z" fill="#68a98b"/><path d="M1040 ${y - 5}h280v10h-280z" fill="#14211f"/>`;
+  for (const x of [1064, 1114, 1164, 1214]) floors += `<path d="M${x} ${y + 20}h32v34h-32z" fill="#24433f"/><path d="M${x + 3} ${y + 23}h26v28h-26z" fill="#f5e08e"/>`;
+}
+document.getElementById('tower').insertAdjacentHTML('beforeend', floors);
+const words = ['None yet.', 'One so far.', 'Two so far.', 'Three so far.', 'Four so far.', 'Five so far.'];
+document.getElementById('count').textContent = words[builds] || builds + ' so far.';
+
+// Copies the email address, and says so on the button for two seconds
+const copy = document.getElementById('copy');
+copy.addEventListener('click', async () => {
+  const email = document.getElementById('email');
+  try {
+    await navigator.clipboard.writeText(email.textContent);
+    copy.textContent = 'Copied';
+  } catch {
+    getSelection().selectAllChildren(email); // copying was blocked, so select it instead
+    copy.textContent = 'Press Ctrl+C';
+  }
+  setTimeout(() => copy.textContent = 'Copy', 2000);
+});
+</script>
+</body>
+</html>
